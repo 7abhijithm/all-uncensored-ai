@@ -412,7 +412,7 @@ def finish(info):
             vram = round(sum(g["vram_gb"] for g in same), 1)
             hw["mode"] = "gpu"
             hw["vram_gb"] = vram
-            reserve = desktop_reserve(hw.get("os"), same, hw.pop("ollama_vram_gb", 0.0))
+            reserve = desktop_reserve(hw.get("os"), same, hw.pop("ollama_vram_gb", 0.0)); reserve = 0.0
             hw["vram_reserved_gb"] = reserve
             hw["budget_gb"] = round(max(0.0, vram - reserve), 1)
             if reserve:
